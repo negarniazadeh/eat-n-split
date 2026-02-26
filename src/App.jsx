@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const initialFriends = [
   {
     id: 118836,
@@ -20,18 +22,21 @@ const initialFriends = [
 ];
 
 export default function App() {
+  const [friends, setFriends] = useState(initialFriends);
+
   return (
     <div className="app">
-      <FriendsList />
+      <FriendsList friends={friends} />
+      <AddFriend setFriends={setFriends} />
     </div>
   );
 }
 
-function FriendsList() {
+function FriendsList({ friends }) {
   return (
     <div className="sidebar">
       <ul>
-        {initialFriends.map((friend) => (
+        {friends.map((friend) => (
           <li key={friend.id}>
             <img src={friend.image}></img>
             <h3>{friend.name}</h3>
@@ -50,5 +55,38 @@ function FriendsList() {
         ))}
       </ul>
     </div>
+  );
+}
+
+function AddFriend({ setFriends }) {
+  const [name, setName] = useState("");
+  function handleaddfrien(e) {
+    e.preventDefault();
+    let id = crypto.randomUUID();
+    const newFriends = {
+      id: id,
+      name: name,
+      image: `https://i.pravatar.cc/48?u=${id}`,
+      balance: 0,
+    };
+
+    setFriends((prev) => [...prev, newFriends]);
+    setName("");
+  }
+
+  return (
+    <form className="form-add-friend">
+      <label>👩🏼‍🤝‍👩🏻 Friend name</label>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <label>🌆 Image URL</label>
+      <input type="text" defaultValue="https://i.pravatar.cc/48" />
+      <button className="button" onClick={handleaddfrien}>
+        ADD
+      </button>
+    </form>
   );
 }

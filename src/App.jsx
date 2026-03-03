@@ -51,6 +51,7 @@ function FriendsList({ friends }) {
                 {friend.name} owes you {friend.balance}$
               </p>
             )}
+            <Button>Select</Button>
           </li>
         ))}
       </ul>
@@ -84,9 +85,14 @@ function AddFriend({ setFriends }) {
       />
       <label>🌆 Image URL</label>
       <input type="text" defaultValue="https://i.pravatar.cc/48" />
-      <button className="button" onClick={handleaddfrien}>
-        ADD
-      </button>
+      <Button onClick={handleaddfrien}>ADD</Button>
     </form>
+  );
+}
+function Button({ onClick, children }) {
+  return (
+    <button className="button" onClick={onClick}>
+      {children}
+    </button>
   );
 }

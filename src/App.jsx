@@ -26,36 +26,38 @@ export default function App() {
 
   return (
     <div className="app">
-      <FriendsList friends={friends} />
-      <AddFriend setFriends={setFriends} />
+      <div className="sidebar">
+        <FriendsList friends={friends} />
+        <AddFriend setFriends={setFriends} />
+      </div>
+
+      <Splitbill />
     </div>
   );
 }
 
 function FriendsList({ friends }) {
   return (
-    <div className="sidebar">
-      <ul>
-        {friends.map((friend) => (
-          <li key={friend.id}>
-            <img src={friend.image}></img>
-            <h3>{friend.name}</h3>
-            {friend.balance < 0 && (
-              <p className="red">
-                you owe {friend.name} {Math.abs(friend.balance)}$
-              </p>
-            )}
-            {friend.balance == 0 && <p>you and {friend.name} are even</p>}
-            {friend.balance > 0 && (
-              <p className="green">
-                {friend.name} owes you {friend.balance}$
-              </p>
-            )}
-            <Button>Select</Button>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul>
+      {friends.map((friend) => (
+        <li key={friend.id}>
+          <img src={friend.image}></img>
+          <h3>{friend.name}</h3>
+          {friend.balance < 0 && (
+            <p className="red">
+              you owe {friend.name} {Math.abs(friend.balance)}$
+            </p>
+          )}
+          {friend.balance == 0 && <p>you and {friend.name} are even</p>}
+          {friend.balance > 0 && (
+            <p className="green">
+              {friend.name} owes you {friend.balance}$
+            </p>
+          )}
+          <Button>Select</Button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -76,17 +78,20 @@ function AddFriend({ setFriends }) {
   }
 
   return (
-    <form className="form-add-friend">
-      <label>👩🏼‍🤝‍👩🏻 Friend name</label>
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <label>🌆 Image URL</label>
-      <input type="text" defaultValue="https://i.pravatar.cc/48" />
-      <Button onClick={handleaddfrien}>ADD</Button>
-    </form>
+    <>
+      <form className="form-add-friend">
+        <label>👩🏼‍🤝‍👩🏻Friend name</label>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <label>🌆 Image URL</label>
+        <input type="text" defaultValue="https://i.pravatar.cc/48" />
+        <Button onClick={handleaddfrien}>ADD</Button>
+      </form>
+      <Button>Close</Button>
+    </>
   );
 }
 function Button({ onClick, children }) {
@@ -94,5 +99,25 @@ function Button({ onClick, children }) {
     <button className="button" onClick={onClick}>
       {children}
     </button>
+  );
+}
+
+function Splitbill() {
+  return (
+    <form className="form-split-bill">
+      <h2>SPLIT BILL WITH FRIEND</h2>
+      <label>💰 Bill value</label>
+      <input type="text" />
+      <label>🧍🏼‍♂️ Your expense </label>
+      <input type="text" />
+      <label>👭 Sarah's expens: </label>
+      <input type="text" />
+      <label>🤑 Who is paying the bill?</label>
+      <select>
+        <option>you</option>
+        <option>you</option>
+      </select>
+      <Button>Split bill</Button>
+    </form>
   );
 }

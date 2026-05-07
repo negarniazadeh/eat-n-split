@@ -63,8 +63,15 @@ function FriendsList({ friends }) {
 
 function AddFriend({ setFriends }) {
   const [name, setName] = useState("");
+  const [error, seterror] = useState("");
   function handleaddfrien(e) {
     e.preventDefault();
+
+    if (!name.trim()) {
+      seterror("friend name cant be empty!!");
+      return;
+    }
+
     let id = crypto.randomUUID();
     const newFriends = {
       id: id,
@@ -74,6 +81,7 @@ function AddFriend({ setFriends }) {
     };
 
     setFriends((prev) => [...prev, newFriends]);
+    seterror("");
     setName("");
   }
 
@@ -84,8 +92,15 @@ function AddFriend({ setFriends }) {
         <input
           type="text"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+
+            if (e.target.value) {
+              seterror("");
+            }
+          }}
         />
+        {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
         <label>🌆 Image URL</label>
         <input type="text" defaultValue="https://i.pravatar.cc/48" />
         <Button onClick={handleaddfrien}>ADD</Button>

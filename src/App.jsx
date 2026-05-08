@@ -23,12 +23,22 @@ const initialFriends = [
 
 export default function App() {
   const [friends, setFriends] = useState(initialFriends);
+  const [ShowAddFriend, setShowAddFriend] = useState(false);
+
+  function handleShowAddFriend() {
+    setShowAddFriend((prev) => !prev);
+  }
 
   return (
     <div className="app">
       <div className="sidebar">
         <FriendsList friends={friends} />
-        <AddFriend setFriends={setFriends} />
+
+        {ShowAddFriend && <AddFriend setFriends={setFriends} />}
+
+        <Button onClick={handleShowAddFriend}>
+          {ShowAddFriend ? "CLOSE" : "ADD FRIEND"}
+        </Button>
       </div>
 
       <Splitbill />
@@ -105,7 +115,6 @@ function AddFriend({ setFriends }) {
         <input type="text" defaultValue="https://i.pravatar.cc/48" />
         <Button onClick={handleaddfrien}>ADD</Button>
       </form>
-      <Button>Close</Button>
     </>
   );
 }

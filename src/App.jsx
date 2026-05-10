@@ -24,15 +24,26 @@ const initialFriends = [
 export default function App() {
   const [friends, setFriends] = useState(initialFriends);
   const [ShowAddFriend, setShowAddFriend] = useState(false);
+  const [selectedFriend, setselectedFriend] = useState(null);
 
   function handleShowAddFriend() {
     setShowAddFriend((prev) => !prev);
   }
 
+  function handleselectedFriend(friend) {
+    setselectedFriend((current) => {
+      return current?.id === friend?.id ? null : friend;
+    });
+  }
+
   return (
     <div className="app">
       <div className="sidebar">
-        <FriendsList friends={friends} />
+        <FriendsList
+          friends={friends}
+          handleselectedFriend={handleselectedFriend}
+          selectedFriend={selectedFriend}
+        />
 
         {ShowAddFriend && <AddFriend setFriends={setFriends} />}
 
@@ -40,18 +51,16 @@ export default function App() {
           {ShowAddFriend ? "CLOSE" : "ADD FRIEND"}
         </Button>
       </div>
-
-      <Splitbill />
     </div>
   );
 }
 
-function FriendsList({ friends }) {
+function FriendsList({ friends, handleselectedFriend, selectedFriend }) {
   return (
     <ul>
       {friends.map((friend) => (
         <li key={friend.id}>
-          <img src={friend.image}></img>
+          <img src={friend.image} alt={friend.name}></img>
           <h3>{friend.name}</h3>
           {friend.balance < 0 && (
             <p className="red">
@@ -64,7 +73,9 @@ function FriendsList({ friends }) {
               {friend.name} owes you {friend.balance}$
             </p>
           )}
-          <Button>Select</Button>
+          <Button onClick={() => handleselectedFriend(friend)}>
+            {selectedFriend?.id === friend?.id ? "close" : "select"}
+          </Button>
         </li>
       ))}
     </ul>
@@ -129,7 +140,7 @@ function Button({ onClick, children }) {
 function Splitbill() {
   return (
     <form className="form-split-bill">
-      <h2>SPLIT BILL WITH FRIEND</h2>
+      <h2>SPLIT BILL WITH </h2>
       <label>💰 Bill value</label>
       <input type="text" />
       <label>🧍🏼‍♂️ Your expense </label>

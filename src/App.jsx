@@ -75,7 +75,10 @@ function FriendsList({ friends, handleselectedFriend, selectedFriend }) {
   return (
     <ul>
       {friends.map((friend) => (
-        <li key={friend.id}>
+        <li
+          key={friend.id}
+          className={selectedFriend?.id === friend?.id ? "selected" : ""}
+        >
           <img src={friend.image} alt={friend.name}></img>
           <h3>{friend.name}</h3>
           {friend.balance < 0 && (

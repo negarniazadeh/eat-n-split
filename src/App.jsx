@@ -35,6 +35,16 @@ export default function App() {
       return current?.id === friend?.id ? null : friend;
     });
   }
+  function handleSplitBill(value) {
+    setFriends((friends) =>
+      friends.map((friend) =>
+        friend.id === selectedFriend.id
+          ? { ...friend, balance: friend.balance + value }
+          : friend,
+      ),
+    );
+    setselectedFriend(null);
+  }
 
   return (
     <div className="app">
@@ -51,6 +61,12 @@ export default function App() {
           {ShowAddFriend ? "CLOSE" : "ADD FRIEND"}
         </Button>
       </div>
+      {selectedFriend && (
+        <Splitbill
+          selectedFriend={selectedFriend}
+          OnSplitBill={handleSplitBill}
+        />
+      )}
     </div>
   );
 }
@@ -137,20 +153,48 @@ function Button({ onClick, children }) {
   );
 }
 
-function Splitbill() {
+function Splitbill({ selectedFriend, OnSplitBill }) {
+  const [bill, setBill] = useState("");
+  const [payedByUser, setPayedByUser] = useState("");
+  const payedByFriend = Number(bill - payedByUser);
+  const [whoIsPaying, setWhoIsPaying] = useState("user");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!bill || !payedByUser) return;
+    OnSplitBill(whoIsPaying === "user" ? payedByFriend : -payedByFriend);
+  }
+
   return (
-    <form className="form-split-bill">
-      <h2>SPLIT BILL WITH </h2>
+    <form className="form-split-bill" onSubmit={handleSubmit}>
+      <h2>SPLIT BILL WITH {selectedFriend.name} </h2>
       <label>💰 Bill value</label>
-      <input type="text" />
+      <input
+        type="number"
+        value={bill}
+        onChange={(e) => setBill(e.target.value)}
+      />
       <label>🧍🏼‍♂️ Your expense </label>
-      <input type="text" />
-      <label>👭 Sarah's expens: </label>
-      <input type="text" />
+      <input
+        type="number"
+        value={payedByUser}
+        onChange={(e) =>
+          setPayedByUser(
+            Number(e.target.value) > bill
+              ? payedByUser
+              : Number(e.target.value),
+          )
+        }
+      />
+      <label>👭 {selectedFriend.name}'s expens: </label>
+      <input type="number" readOnly value={payedByFriend} />
       <label>🤑 Who is paying the bill?</label>
-      <select>
-        <option>you</option>
-        <option>you</option>
+      <select
+        value={whoIsPaying}
+        onChange={(e) => setWhoIsPaying(e.target.value)}
+      >
+        <option value="user">you</option>
+        <option value="friend"> {selectedFriend.name}</option>
       </select>
       <Button>Split bill</Button>
     </form>

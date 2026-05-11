@@ -103,6 +103,7 @@ function FriendsList({ friends, handleselectedFriend, selectedFriend }) {
 
 function AddFriend({ setFriends }) {
   const [name, setName] = useState("");
+  const [image, setImage] = useState("https://i.pravatar.cc/48?u");
   const [error, seterror] = useState("");
   function handleaddfrien(e) {
     e.preventDefault();
@@ -116,7 +117,7 @@ function AddFriend({ setFriends }) {
     const newFriends = {
       id: id,
       name: name,
-      image: `https://i.pravatar.cc/48?u=${id}`,
+      image: `${image}?=${id}`,
       balance: 0,
     };
 
@@ -142,7 +143,11 @@ function AddFriend({ setFriends }) {
         />
         {error && <p style={{ color: "red", fontSize: "12px" }}>{error}</p>}
         <label>🌆 Image URL</label>
-        <input type="text" defaultValue="https://i.pravatar.cc/48" />
+        <input
+          type="text"
+          value={image}
+          onChange={(e) => setImage(e.target.value)}
+        />
         <Button onClick={handleaddfrien}>ADD</Button>
       </form>
     </>

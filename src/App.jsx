@@ -175,7 +175,7 @@ function Splitbill({ selectedFriend, OnSplitBill }) {
       <input
         type="number"
         value={bill}
-        onChange={(e) => setBill(e.target.value)}
+        onChange={(e) => setBill(Number(e.target.value))}
       />
       <label>🧍🏼‍♂️ Your expense </label>
       <input

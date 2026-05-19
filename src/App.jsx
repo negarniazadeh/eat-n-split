@@ -65,6 +65,7 @@ export default function App() {
         <Splitbill
           selectedFriend={selectedFriend}
           OnSplitBill={handleSplitBill}
+          key={selectedFriend.id}
         />
       )}
     </div>
